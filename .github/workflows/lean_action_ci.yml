@@ -81,6 +81,11 @@ jobs:
           lint: false
           use-github-cache: false
 
+      - name: Syntax-check the scripts
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+          if command -v shellcheck >/dev/null; then shellcheck -S error scripts/*.sh; fi
+
       - name: Check that every file is imported
         run: scripts/check_root_imports.sh Belyi
 

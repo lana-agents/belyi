@@ -133,7 +133,7 @@ own=()
 deps=()
 for m in "${stale[@]}"; do
   f="${m//.//}.lean"
-  if [ -f "$f" ] ||; then own+=("$m"); else deps+=("$m"); fi
+  if [ -f "$f" ]; then own+=("$m"); else deps+=("$m"); fi
 done
 if [ "${#own[@]}" -gt 0 ]; then
   log "stale modules of belyi (changed relative to the cache; they and their dependents need rebuilding):"
